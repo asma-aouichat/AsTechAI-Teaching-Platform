@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>AsTechAI — SQL et bases de données</title><style>\*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f8fb;color:#42506c;font:15px/1.55 Inter,system-ui,sans-serif}.layout{display:grid;grid-template-columns:270px 1fr;min-height:100vh}aside{position:sticky;top:0;height:100vh;overflow:auto;background:#fff;border-right:1px solid #e7eaf1;padding:25px 15px}.brand{padding:0 10px 20px;border-bottom:1px solid #e7eaf1;margin-bottom:17px}.brand strong{display:block;color:#152354;font-size:23px}.brand span{font-size:12px;color:#8993a7}nav{display:flex;flex-direction:column;gap:2px}nav a{display:grid;grid-template-columns:31px 1fr;gap:7px;padding:7px 8px;border-radius:8px;text-decoration:none;color:#59657d;font-size:12px}nav a:hover{background:#f2f5fd;color:#315eea}nav b{color:#315eea}main{width:min(100%);}.hero{border:1px solid #e3e7f0;background:linear-gradient(120deg,#f0f5ff,#fff 60%,#f5f1ff)}.hero small{color:#315eea;font-weight:800;text-transform:uppercase;letter-spacing:.12em}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.03;letter-spacing:-.045em;color:#152354;margin:8px 0 13px}.hero p{margin:0;color:#6d7890}.tools{display:flex;gap:8px;margin-bottom:15px}.tools button{background:#fff;border:1px solid #e1e5ee;border-radius:9px;padding:8px 12px;color:#536079;font-weight:700;cursor:pointer}.lesson{background:#fff;border:1px solid #e6e9f0;border-radius:13px;margin-bottom:9px;overflow:hidden}.lesson[open]{border-color:#d7dff0}.lesson summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:46px 1fr auto 25px;gap:12px;align-items:center;padding:15px 17px}.lesson summary::-webkit-details-marker{display:none}.n{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:#f0f3f9;color:#3155bd;font-weight:850}.lesson[open] .n{background:#315eea;color:#fff}.t{color:#293a61;font-weight:750}.t small{display:block;color:#9aa3b4;font-size:10px;text-transform:uppercase}.c{font-size:11px;color:#939caf;background:#f7f8fb;padding:5px 8px;border-radius:20px}.ch{font-size:20px;color:#929bae;transition:.2s}.lesson[open] .ch{transform:rotate(180deg)}.body{border-top:1px solid #edf0f5;background:#fdfdfe;padding:17px 24px 20px 73px}.body ol{margin:0;padding-left:20px;columns:2;column-gap:40px}.body li{padding:4px 0;break-inside:avoid}.body li::marker{color:#315eea;font-weight:800}@media(max-width:800px){.layout{display:block}aside{position:relative;height:auto}aside nav{display:none}.body{padding-left:24px}.body ol{columns:1}.lesson summary{grid-template-columns:44px 1fr 24px}.c{display:none}}</style><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/><style>
+
+.course-accordion{--bs-accordion-border-color:#e6e9f0;--bs-accordion-btn-focus-box-shadow:none;--bs-accordion-active-bg:#f4f7ff;--bs-accordion-active-color:#244fc8}
+
+.course-accordion .accordion-item{border:1px solid #e6e9f0!important;border-radius:13px!important;overflow:hidden;margin-bottom:9px;background:#fff}
+
+.course-accordion .accordion-button{font-weight:750;color:#293a61;padding:15px 17px;background:#fff}
+
+.course-accordion .accordion-button:not(.collapsed){background:#f5f7ff;color:#244fc8;box-shadow:none}
+
+.course-accordion .accordion-button::after{opacity:.55}
+
+.lesson-badge{flex:0 0 40px;width:40px;height:40px;display:inline-grid;place-items:center;border-radius:10px;background:#f0f3f9;color:#3155bd;font-weight:850}
+
+.accordion-button:not(.collapsed) .lesson-badge{background:#315eea;color:#fff}
+
+.course-accordion .accordion-body{padding:18px 28px 22px 73px;background:#fdfdfe;border-top:1px solid #edf0f5}
+
+.lesson-outline{columns:2;column-gap:40px;padding-left:20px}
+
+.lesson-outline li{break-inside:avoid;padding:4px 0;color:#536079}
+
+.lesson-outline li::marker{color:#315eea;font-weight:800}
+
+@media(max-width:800px){.lesson-outline{columns:1}.course-accordion .accordion-body{padding-left:25px}}
+
+</style><style>
+
+.lesson-actions{display:flex;justify-content:flex-end}
+
+.lesson-actions .btn{border-radius:9px;font-weight:700;background:#315eea;border-color:#315eea}
+
+.lesson-actions .btn:hover{background:#244fc8;border-color:#244fc8}
+
+</style>
+<style id="course-nav-offset">
+
+.layout{min-height:calc(100vh - 80px)!important}
+
+.layout>aside{top:80px!important;height:calc(100vh - 80px)!important}
+
+@media(max-width:800px){.layout>aside{top:auto!important;height:auto!important}}
+
+</style>
+<link href="../../assets/css/navbar.css" rel="stylesheet"/><style id="shared-navbar-course-offset">.layout{min-height:calc(100vh - 80px)!important}.layout>aside{top:80px!important;height:calc(100vh - 80px)!important}@media(max-width:800px){.layout>aside{top:auto!important;height:auto!important}}</style><style id="astechai-navbar-embedded">:root{--as-navy:#07164d;--as-blue:#1267f3;--as-purple:#8d31f4}
+
+.as-navbar{min-height:80px;z-index:1050;font-family:Arial,"Segoe UI",sans-serif}
+
+.as-nav-container{max-width:1440px;padding-left:44px;padding-right:44px}
+
+.as-brand{display:flex;align-items:center;gap:12px;margin-right:36px}
+
+.as-brand>span:last-child{display:flex;flex-direction:column}
+
+.as-brand strong{font-size:27px;line-height:1;color:var(--as-navy);font-weight:850;letter-spacing:-.5px}
+
+.as-brand strong span{color:#4227c9}.as-brand small{font-size:12px;color:#71809e;margin-top:5px}
+
+.as-book{width:60px;height:48px;position:relative;display:inline-block;flex:0 0 60px}
+
+.as-book:before,.as-book:after{content:"";position:absolute;top:4px;width:28px;height:39px;border-radius:5px 5px 15px 5px}
+
+.as-book:before{left:0;background:linear-gradient(145deg,#0877ff,#1453ee);transform:skewY(8deg)}
+
+.as-book:after{right:0;background:linear-gradient(145deg,#7058ff,#a22ef2);transform:skewY(-8deg)}
+
+.as-main-links{gap:7px}.as-main-links .nav-link{color:#0b225c!important;font-size:14px;font-weight:700;padding:11px 18px!important;border-radius:12px}
+
+.as-main-links .nav-link:hover,.as-main-links .nav-link.active{background:#edf4ff;color:#075bd8!important}
+
+.as-search{width:255px;height:44px;border-radius:25px;background:#f0f5ff;align-items:center;gap:8px;padding:0 16px;margin-right:22px;color:#7b88a4}
+
+.as-search input{width:100%;border:0;outline:0;background:transparent;color:#5e6e8b}
+
+.as-login{border:0!important;border-radius:13px!important;padding:12px 22px!important;color:#fff!important;font-weight:700!important;white-space:nowrap;background:linear-gradient(100deg,#3a7df5,#8b30f4)!important}
+
+.as-course-menu{left:50%!important;transform:translateX(-50%);width:690px;padding:18px;border:1px solid #e6ebf4;border-radius:18px;box-shadow:0 20px 48px rgba(23,48,96,.14)}
+
+.as-course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+
+.as-course-card{display:flex;align-items:center;gap:11px;min-height:78px;padding:12px;border:1px solid #edf0f6;border-radius:13px;background:#fff;color:#172958;text-decoration:none;transition:.15s ease}
+
+.as-course-card:hover{background:#f6f9ff;border-color:#dce7ff;transform:translateY(-1px)}
+
+.as-course-icon{width:42px;height:42px;flex:0 0 42px;border-radius:11px;background:#edf4ff;color:#1267f3;display:grid;place-items:center;font-size:19px;font-weight:800}
+
+.as-course-icon.orange{background:#fff0eb;color:#e84b27}.as-course-icon.purple{background:#f4eaff;color:#8429ef}
+
+.as-course-card strong{display:block;font-size:13px;line-height:1.25;color:#102252}.as-course-card small{display:block;margin-top:3px;font-size:10px;line-height:1.25;color:#7b89a5}
+
+@media(max-width:1199px){.as-nav-container{padding-left:22px;padding-right:22px}.as-brand{margin-right:12px}.as-main-links{gap:1px}.as-main-links .nav-link{padding:10px 11px!important}}
+
+@media(max-width:991px){.as-navbar{min-height:72px}.as-brand strong{font-size:23px}.as-book{width:50px;flex-basis:50px}.as-book:before,.as-book:after{width:23px;height:36px}.navbar-collapse{padding:12px 0 16px}.as-main-links{align-items:stretch!important}.as-course-menu{position:static!important;transform:none!important;width:100%;margin:5px 0 8px}.as-course-grid{grid-template-columns:1fr 1fr}.as-login{margin-top:8px}}
+
+@media(max-width:600px){.as-nav-container{padding-left:14px;padding-right:14px}.as-brand small{display:none}.as-course-grid{grid-template-columns:1fr}}
+
+</style><style id="course-banner-style">
+
+.course-banner{
+
+  padding:0!important;
+
+  overflow:hidden;
+
+  /\* border-radius:20px!important; \*/
+
+  background:#fff!important;
+
+  border:1px solid #e3e7f0!important;
+
+}
+
+.course-banner img{
+
+  display:block;
+
+  width:100%;
+
+  height:auto;
+
+  object-fit:cover;
+
+}
+
+@media(max-width:800px){
+
+  .course-banner{border-radius:14px!important}
+
+  .course-banner img{min-height:220px;object-fit:cover;object-position:center}
+
+}
+
+</style></head><body><nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top as-navbar">
+<div class="container-fluid as-nav-container">
+<a class="navbar-brand as-brand" href="../../../index.html">
+<span aria-hidden="true" class="as-book"></span>
+<span>
+<strong>AsTech<span>AI</span></strong>
+<small>IT Learning Platform</small>
+</span>
+</a>
+<button aria-controls="asMainNavbar" aria-expanded="false" aria-label="Afficher la navigation" class="navbar-toggler" data-bs-target="#asMainNavbar" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="asMainNavbar">
+<ul class="navbar-nav mx-auto align-items-lg-center as-main-links">
+<li class="nav-item">
+<a class="nav-link" href="../../../index.html">Accueil</a>
+</li>
+<li class="nav-item dropdown position-static">
+<a aria-expanded="false" class="nav-link dropdown-toggle active" data-bs-auto-close="outside" data-bs-toggle="dropdown" href="#" role="button">Cours</a>
+<div class="dropdown-menu as-course-menu">
+<div class="as-course-grid">
+<a class="as-course-card" href="../../../cours/gestion-ordinateurs/index.html">
+<span class="as-course-icon">▣</span>
+<span><strong>Gestion d’ordinateurs</strong><small>Windows, Linux, virtualisation et administration</small></span>
+</a>
+<a class="as-course-card" href="https://asma-aouichat.github.io/microsoft365-learning-hub/">
+<span class="as-course-icon orange">M</span>
+<span><strong>Microsoft 365 Hub</strong><small>Outils et environnement Microsoft 365</small></span>
+</a>
+<a class="as-course-card" href="../mathematiques-resolution-probleme/index.html"><span class="as-course-icon purple">∑</span><span><strong>Mathématiques — Résolution de problème</strong></span></a><a aria-current="page" class="as-course-card" href="../index.html"><span class="as-course-icon">◎</span><span><strong>SQL — Bases de données</strong><small>MySQL et requêtes relationnelles</small></span></a></div>
+</div>
+</li>
+<li class="nav-item"><a class="nav-link" href="../../../projets/index.html">Projets</a></li>
+<li class="nav-item"><a class="nav-link" href="../../../index.html#apropos">À propos</a></li>
+<li class="nav-item"><a class="nav-link" href="../../../index.html#ressources">Ressources</a></li>
+</ul>
+<form class="d-none d-xl-flex as-search" onsubmit="return false;" role="search">
+<span aria-hidden="true">⌕</span>
+<input aria-label="Rechercher" placeholder="Rechercher..." type="search"/>
+</form>
+<a class="btn as-login" href="../../../connexion/index.html">♙   Connexion</a>
+</div>
+</div>
+</nav>
+<section class="hero" style="width:100%; margin-bottom:20px;"><div style="padding:40px clamp(24px,6vw,90px);display:flex;align-items:center;gap:35px;flex-wrap:wrap"><div style="flex:1;min-width:240px"><small>AsTechAI · Parcours de formation</small><h1>SQL — Bases de données</h1><p>Concevoir, interroger et manipuler des bases de données relationnelles avec MySQL.</p></div><svg aria-label="Base de données" height="140" role="img" viewbox="0 0 150 140" width="150"><g fill="#e6edff" stroke="#315eea" stroke-width="3"><path d="M20 30V108C20 134 130 134 130 108V30"></path><ellipse cx="75" cy="30" rx="55" ry="20"></ellipse><path d="M20 56C20 82 130 82 130 56M20 82C20 108 130 108 130 82" fill="none"></path></g><text fill="#152354" font-size="19" font-weight="bold" text-anchor="middle" x="75" y="47">SQL</text></svg></div></section>
+<div class="layout">
+<aside>
+<nav><h4>Plan de cours</h4><a href="#lesson-01"><b>01</b><span>Introduction aux bases de données</span></a><a href="#lesson-02"><b>02</b><span>Modélisation et normalisation</span></a><a href="#lesson-03"><b>03</b><span>Installation de MySQL</span></a><a href="#lesson-04"><b>04</b><span>Notions et commandes SQL</span></a><a href="#lesson-05"><b>05</b><span>Opérations CRUD</span></a><a href="#lesson-06"><b>06</b><span>Interrogation et filtrage</span></a><a href="#lesson-07"><b>07</b><span>Contraintes et structure des tables</span></a><a href="#lesson-08"><b>08</b><span>Fonctions et agrégation</span></a><a href="#lesson-09"><b>09</b><span>Relations et jointures</span></a><a href="#lesson-10"><b>10</b><span>Sous-requêtes</span></a><a href="#lesson-11"><b>11</b><span>Objets et transactions</span></a><a href="#lesson-12"><b>12</b><span>Exercices de synthèse</span></a></nav>
+</aside>
+<main>
+<div class="accordion accordion-flush course-accordion" id="courseAccordion" style="padding: 10px 35px 70px;">
+<div class="d-flex gap-2 mb-3 flex-wrap">
+<button class="btn btn-outline-primary btn-sm" onclick="document.querySelectorAll('.accordion-collapse').forEach(el=&gt;bootstrap.Collapse.getOrCreateInstance(el,{toggle:false}).show())" type="button">Tout développer</button><button class="btn btn-outline-secondary btn-sm" onclick="document.querySelectorAll('.accordion-collapse').forEach(el=&gt;bootstrap.Collapse.getOrCreateInstance(el,{toggle:false}).hide())" type="button">Tout réduire</button>
+</div>
+<div class="accordion-item" id="lesson-01" style="scroll-margin-top:95px"><h2 class="accordion-header" id="heading-01"><button aria-controls="collapse-01" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapse-01" data-bs-toggle="collapse" type="button"><span class="lesson-badge me-3">01</span><span>Introduction aux bases de données</span></button></h2><div aria-labelledby="heading-01" class="accordion-collapse collapse" id="collapse-01"><div class="accordion-body"><ol class="lesson-outline mb-0"><li>Données et information</li><li>Rôle et familles de bases de données</li><li>Évolution des modèles</li><li>SQL, SGBD et SGBDR</li><li>Architecture client-serveur</li><li>Schéma relationnel</li></ol><div class="lesson-actions mt-3 pt-3 border-top"><span class="me-auto small text-secondary">Leçon disponible</span><a class="btn btn-primary btn-sm px-3" href="cours/lecon-01.html">Lire le cours en détail</a></div></div></div></div><div class="accordion-item" id="lesson-02" style="scroll-margin-top:95px"><h2 class="accordion-header" id="heading-02"><button aria-controls="collapse-02" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapse-02" data-bs-toggle="collapse" type="button"><span class="lesson-badge me-3">02</span><span>Modélisation et normalisation</span></button></h2><div aria-labelledby="heading-02" class="accordion-collapse collapse" id="collapse-02"><div class="accordion-body"><ol class="lesson-outline mb-0"><li>Entités et associations</li><li>Dépendances fonctionnelles</li><li>Première, deuxième et troisième formes normales</li></ol><div class="lesson-actions mt-3 pt-3 border-top"><span class="me-auto small text-secondary">Leçon disponible</span><a class="btn btn-primary btn-sm px-3" href="cours/lecon-02.html">Lire le cours en détail</a></div></div></div></div><div class="accordion-item" id="lesson-03" style="scroll-margin-top:95px"><h2 class="accordion-header" id="heading-03"><button aria-controls="collapse-03" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapse-03" data-bs-toggle="collapse" type="button"><span class="lesson-badge me-3">03</span><span>Installation de MySQL</span></button></h2><div aria-labelledby="heading-03" class="accordion-collapse collapse" id="collapse-03"><div class="accordion-body"><ol class="lesson-outline mb-0"><li>Installation du serveur</li><li>MySQL Workbench</li><li>Connexion au serveur</li><li>Interface en ligne de commande</li></ol><div class="lesson-actions mt-3 pt-3 border-top"><span class="me-auto small text-secondary">Leçon AsTechAI à préparer</span><a aria-disabled="true" class="btn btn-primary btn-sm px-3" href="cours/lecon-03.html" onclick="return false;" style="opacity:.6">Lire le cours en détail</a></div></div></div></div><div class="accordion-item" id="lesson-04" style="scroll-margin-top:95px"><h2 class="accordion-header" id="heading-04"><button aria-controls="collapse-04" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapse-04" data-bs-toggle="collapse" type="button"><span class="lesson-badge me-3">04</span><span>Notions et commandes SQL</span></button></h2><div aria-labelledby="heading-04" class="accordion-collapse collapse" id="collapse-04"><div class="accordion-body"><ol class="lesson-outline mb-0"><li>Tables, lignes et colonnes</li><li>Clés et index</li><li>DDL, DML, DCL et TCL</li><li>Types numériques, textuels et temporels</li><li>Valeurs signées et non signées</li><li>Littéraux et commentaires</li><li>CREATE DATABASE, CREATE TABLE, DROP TABLE</li></ol><div class="lesson-actions mt-3 pt-3 border-top"><span class="me-auto small text-secondary">Leçon AsTechAI à préparer</span><a aria-disabled="true" class="btn btn-primary btn-sm px-3" href="cours/lecon-04.html" onclick="return false;" style="opacity:.6">Lire le cours en détail</a></div></div></div></div><div class="accordion-item" id="lesson-05" style="scroll-margin-top:95px"><h2 class="accordion-header" id="heading-05"><button aria-controls="collapse-05" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapse-05" data-bs-toggle="collapse" type="button"><span class="lesson-badge me-3">05</span><span>Opérations CRUD</span></button></h2><div aria-labelledby="heading-05" class="accordion-collapse collapse" id="collapse-05"><div class="accordion-body"><ol class="lesson-outline mb-0"><li>INSERT</li><li>SELECT</li><li>UPDATE</li><li>DELETE</li><li>Précautions lors des modifications</li></ol><div class="lesson-actions mt-3 pt-3 border-top"><span class="me-auto small text-secondary">Leçon AsTechAI à préparer</span><a aria-disabled="true" class="btn btn-primary btn-sm px-3" href="cours/lecon-05.html" onclick="return false;" style="opacity:.6">Lire le cours en détail</a></div></div></div></div><div class="accordion-item" id="lesson-06" style="scroll-margin-top:95px"><h2 class="accordion-header" id="heading-06"><button aria-controls="collapse-06" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapse-06" data-bs-toggle="collapse" type="button"><span class="lesson-badge me-3">06</span><span>Interrogation et filtrage</span></button></h2><div aria-labelledby="heading-06" class="accordion-collapse collapse" id="collapse-06"><div class="accordion-body"><ol class="lesson-outline mb-0"><li>WHERE</li><li>AND, OR, NOT</li><li>LIKE, IN, BETWEEN</li><li>IS NULL</li><li>DISTINCT</li><li>ORDER BY et LIMIT</li></ol><div class="lesson-actions mt-3 pt-3 border-top"><span class="me-auto small text-secondary">Leçon AsTechAI à préparer</span><a aria-disabled="true" class="btn btn-primary btn-sm px-3" href="cours/lecon-06.html" onclick="return false;" style="opacity:.6">Lire le cours en détail</a></div></div></div></div><div class="accordion-item" id="lesson-07" style="scroll-margin-top:95px"><h2 class="accordion-header" id="heading-07"><button aria-controls="collapse-07" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapse-07" data-bs-toggle="collapse" type="button"><span class="lesson-badge me-3">07</span><span>Contraintes et structure des tables</span></button></h2><div aria-labelledby="heading-07" class="accordion-collapse collapse" id="collapse-07"><div class="accordion-body"><ol class="lesson-outline mb-0"><li>PRIMARY KEY et FOREIGN KEY</li><li>NOT NULL, UNIQUE et DEFAULT</li><li>CHECK</li><li>AUTO_INCREMENT</li><li>ALTER TABLE</li></ol><div class="lesson-actions mt-3 pt-3 border-top"><span class="me-auto small text-secondary">Leçon AsTechAI à préparer</span><a aria-disabled="true" class="btn btn-primary btn-sm px-3" href="cours/lecon-07.html" onclick="return false;" style="opacity:.6">Lire le cours en détail</a></div></div></div></div><div class="accordion-item" id="lesson-08" style="scroll-margin-top:95px"><h2 class="accordion-header" id="heading-08"><button aria-controls="collapse-08" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapse-08" data-bs-toggle="collapse" type="button"><span class="lesson-badge me-3">08</span><span>Fonctions et agrégation</span></button></h2><div aria-labelledby="heading-08" class="accordion-collapse collapse" id="collapse-08"><div class="accordion-body"><ol class="lesson-outline mb-0"><li>COUNT, SUM, AVG</li><li>MIN et MAX</li><li>Fonctions de texte et de date</li><li>GROUP BY</li><li>HAVING</li></ol><div class="lesson-actions mt-3 pt-3 border-top"><span class="me-auto small text-secondary">Leçon AsTechAI à préparer</span><a aria-disabled="true" class="btn btn-primary btn-sm px-3" href="cours/lecon-08.html" onclick="return false;" style="opacity:.6">Lire le cours en détail</a></div></div></div></div><div class="accordion-item" id="lesson-09" style="scroll-margin-top:95px"><h2 class="accordion-header" id="heading-09"><button aria-controls="collapse-09" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapse-09" data-bs-toggle="collapse" type="button"><span class="lesson-badge me-3">09</span><span>Relations et jointures</span></button></h2><div aria-labelledby="heading-09" class="accordion-collapse collapse" id="collapse-09"><div class="accordion-body"><ol class="lesson-outline mb-0"><li>Cardinalités</li><li>INNER JOIN</li><li>LEFT JOIN et RIGHT JOIN</li><li>Jointure de plusieurs tables</li><li>Alias</li></ol><div class="lesson-actions mt-3 pt-3 border-top"><span class="me-auto small text-secondary">Leçon AsTechAI à préparer</span><a aria-disabled="true" class="btn btn-primary btn-sm px-3" href="cours/lecon-09.html" onclick="return false;" style="opacity:.6">Lire le cours en détail</a></div></div></div></div><div class="accordion-item" id="lesson-10" style="scroll-margin-top:95px"><h2 class="accordion-header" id="heading-10"><button aria-controls="collapse-10" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapse-10" data-bs-toggle="collapse" type="button"><span class="lesson-badge me-3">10</span><span>Sous-requêtes</span></button></h2><div aria-labelledby="heading-10" class="accordion-collapse collapse" id="collapse-10"><div class="accordion-body"><ol class="lesson-outline mb-0"><li>Sous-requêtes scalaires</li><li>IN et EXISTS</li><li>Sous-requêtes corrélées</li></ol><div class="lesson-actions mt-3 pt-3 border-top"><span class="me-auto small text-secondary">Leçon AsTechAI à préparer</span><a aria-disabled="true" class="btn btn-primary btn-sm px-3" href="cours/lecon-10.html" onclick="return false;" style="opacity:.6">Lire le cours en détail</a></div></div></div></div><div class="accordion-item" id="lesson-11" style="scroll-margin-top:95px"><h2 class="accordion-header" id="heading-11"><button aria-controls="collapse-11" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapse-11" data-bs-toggle="collapse" type="button"><span class="lesson-badge me-3">11</span><span>Objets et transactions</span></button></h2><div aria-labelledby="heading-11" class="accordion-collapse collapse" id="collapse-11"><div class="accordion-body"><ol class="lesson-outline mb-0"><li>Vues</li><li>Index</li><li>Transactions</li><li>COMMIT et ROLLBACK</li><li>Procédures et déclencheurs</li></ol><div class="lesson-actions mt-3 pt-3 border-top"><span class="me-auto small text-secondary">Leçon AsTechAI à préparer</span><a aria-disabled="true" class="btn btn-primary btn-sm px-3" href="cours/lecon-11.html" onclick="return false;" style="opacity:.6">Lire le cours en détail</a></div></div></div></div><div class="accordion-item" id="lesson-12" style="scroll-margin-top:95px"><h2 class="accordion-header" id="heading-12"><button aria-controls="collapse-12" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapse-12" data-bs-toggle="collapse" type="button"><span class="lesson-badge me-3">12</span><span>Exercices de synthèse</span></button></h2><div aria-labelledby="heading-12" class="accordion-collapse collapse" id="collapse-12"><div class="accordion-body"><ol class="lesson-outline mb-0"><li>Conception d’une base</li><li>Création et alimentation des tables</li><li>Requêtes de consultation</li><li>Projet de synthèse</li></ol><div class="lesson-actions mt-3 pt-3 border-top"><span class="me-auto small text-secondary">Leçon AsTechAI à préparer</span><a aria-disabled="true" class="btn btn-primary btn-sm px-3" href="cours/lecon-12.html" onclick="return false;" style="opacity:.6">Lire le cours en détail</a></div></div></div></div><section class="mt-4 p-4 bg-white border rounded-3"><h2 class="h5">Référence pédagogique</h2><p>Bye Bye Prof — Cours SQL. Le plan ci-dessus est une proposition AsTechAI : les quatre premiers modules reprennent les thèmes vérifiés de la ressource, les suivants constituent une progression complémentaire proposée.</p><a href="https://byebyeprof.com/sql/into" rel="noopener noreferrer" target="_blank">Consulter le cours original ↗</a></section></div>
+</main></div><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>document.querySelectorAll('aside nav a').forEach(a=>a.addEventListener('click',()=>{const panel=document.querySelector(a.getAttribute('href')+' .accordion-collapse');if(panel)bootstrap.Collapse.getOrCreateInstance(panel,{toggle:false}).show()}));</script><style>@media(max-width:800px){#courseAccordion{padding:10px 15px 35px!important}}main{min-width:0}</style></body></html>

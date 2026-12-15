@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Leçon 02 — Modélisation et normalisation | AsTechAI</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/><link href="../../../assets/css/navbar.css" rel="stylesheet"/><style>\*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f8fb;color:#42506c;font:15px/1.55 Inter,system-ui,sans-serif}.layout{display:grid;grid-template-columns:270px 1fr;min-height:100vh}aside{position:sticky;top:0;height:100vh;overflow:auto;background:#fff;border-right:1px solid #e7eaf1;padding:25px 15px}.brand{padding:0 10px 20px;border-bottom:1px solid #e7eaf1;margin-bottom:17px}.brand strong{display:block;color:#152354;font-size:23px}.brand span{font-size:12px;color:#8993a7}nav{display:flex;flex-direction:column;gap:2px}nav a{display:grid;grid-template-columns:31px 1fr;gap:7px;padding:7px 8px;border-radius:8px;text-decoration:none;color:#59657d;font-size:12px}nav a:hover{background:#f2f5fd;color:#315eea}nav b{color:#315eea}main{width:min(100%);}.hero{border:1px solid #e3e7f0;background:linear-gradient(120deg,#f0f5ff,#fff 60%,#f5f1ff)}.hero small{color:#315eea;font-weight:800;text-transform:uppercase;letter-spacing:.12em}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.03;letter-spacing:-.045em;color:#152354;margin:8px 0 13px}.hero p{margin:0;color:#6d7890}.tools{display:flex;gap:8px;margin-bottom:15px}.tools button{background:#fff;border:1px solid #e1e5ee;border-radius:9px;padding:8px 12px;color:#536079;font-weight:700;cursor:pointer}.lesson{background:#fff;border:1px solid #e6e9f0;border-radius:13px;margin-bottom:9px;overflow:hidden}.lesson[open]{border-color:#d7dff0}.lesson summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:46px 1fr auto 25px;gap:12px;align-items:center;padding:15px 17px}.lesson summary::-webkit-details-marker{display:none}.n{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:#f0f3f9;color:#3155bd;font-weight:850}.lesson[open] .n{background:#315eea;color:#fff}.t{color:#293a61;font-weight:750}.t small{display:block;color:#9aa3b4;font-size:10px;text-transform:uppercase}.c{font-size:11px;color:#939caf;background:#f7f8fb;padding:5px 8px;border-radius:20px}.ch{font-size:20px;color:#929bae;transition:.2s}.lesson[open] .ch{transform:rotate(180deg)}.body{border-top:1px solid #edf0f5;background:#fdfdfe;padding:17px 24px 20px 73px}.body ol{margin:0;padding-left:20px;columns:2;column-gap:40px}.body li{padding:4px 0;break-inside:avoid}.body li::marker{color:#315eea;font-weight:800}@media(max-width:800px){.layout{display:block}aside{position:relative;height:auto}aside nav{display:none}.body{padding-left:24px}.body ol{columns:1}.lesson summary{grid-template-columns:44px 1fr 24px}.c{display:none}}</style><style>
+
+.course-accordion{--bs-accordion-border-color:#e6e9f0;--bs-accordion-btn-focus-box-shadow:none;--bs-accordion-active-bg:#f4f7ff;--bs-accordion-active-color:#244fc8}
+
+.course-accordion .accordion-item{border:1px solid #e6e9f0!important;border-radius:13px!important;overflow:hidden;margin-bottom:9px;background:#fff}
+
+.course-accordion .accordion-button{font-weight:750;color:#293a61;padding:15px 17px;background:#fff}
+
+.course-accordion .accordion-button:not(.collapsed){background:#f5f7ff;color:#244fc8;box-shadow:none}
+
+.course-accordion .accordion-button::after{opacity:.55}
+
+.lesson-badge{flex:0 0 40px;width:40px;height:40px;display:inline-grid;place-items:center;border-radius:10px;background:#f0f3f9;color:#3155bd;font-weight:850}
+
+.accordion-button:not(.collapsed) .lesson-badge{background:#315eea;color:#fff}
+
+.course-accordion .accordion-body{padding:18px 28px 22px 73px;background:#fdfdfe;border-top:1px solid #edf0f5}
+
+.lesson-outline{columns:2;column-gap:40px;padding-left:20px}
+
+.lesson-outline li{break-inside:avoid;padding:4px 0;color:#536079}
+
+.lesson-outline li::marker{color:#315eea;font-weight:800}
+
+@media(max-width:800px){.lesson-outline{columns:1}.course-accordion .accordion-body{padding-left:25px}}
+
+</style><style>
+
+.lesson-actions{display:flex;justify-content:flex-end}
+
+.lesson-actions .btn{border-radius:9px;font-weight:700;background:#315eea;border-color:#315eea}
+
+.lesson-actions .btn:hover{background:#244fc8;border-color:#244fc8}
+
+</style><style id="course-nav-offset">
+
+.layout{min-height:calc(100vh - 80px)!important}
+
+.layout>aside{top:80px!important;height:calc(100vh - 80px)!important}
+
+@media(max-width:800px){.layout>aside{top:auto!important;height:auto!important}}
+
+</style><style id="shared-navbar-course-offset">.layout{min-height:calc(100vh - 80px)!important}.layout>aside{top:80px!important;height:calc(100vh - 80px)!important}@media(max-width:800px){.layout>aside{top:auto!important;height:auto!important}}</style><style id="astechai-navbar-embedded">:root{--as-navy:#07164d;--as-blue:#1267f3;--as-purple:#8d31f4}
+
+.as-navbar{min-height:80px;z-index:1050;font-family:Arial,"Segoe UI",sans-serif}
+
+.as-nav-container{max-width:1440px;padding-left:44px;padding-right:44px}
+
+.as-brand{display:flex;align-items:center;gap:12px;margin-right:36px}
+
+.as-brand>span:last-child{display:flex;flex-direction:column}
+
+.as-brand strong{font-size:27px;line-height:1;color:var(--as-navy);font-weight:850;letter-spacing:-.5px}
+
+.as-brand strong span{color:#4227c9}.as-brand small{font-size:12px;color:#71809e;margin-top:5px}
+
+.as-book{width:60px;height:48px;position:relative;display:inline-block;flex:0 0 60px}
+
+.as-book:before,.as-book:after{content:"";position:absolute;top:4px;width:28px;height:39px;border-radius:5px 5px 15px 5px}
+
+.as-book:before{left:0;background:linear-gradient(145deg,#0877ff,#1453ee);transform:skewY(8deg)}
+
+.as-book:after{right:0;background:linear-gradient(145deg,#7058ff,#a22ef2);transform:skewY(-8deg)}
+
+.as-main-links{gap:7px}.as-main-links .nav-link{color:#0b225c!important;font-size:14px;font-weight:700;padding:11px 18px!important;border-radius:12px}
+
+.as-main-links .nav-link:hover,.as-main-links .nav-link.active{background:#edf4ff;color:#075bd8!important}
+
+.as-search{width:255px;height:44px;border-radius:25px;background:#f0f5ff;align-items:center;gap:8px;padding:0 16px;margin-right:22px;color:#7b88a4}
+
+.as-search input{width:100%;border:0;outline:0;background:transparent;color:#5e6e8b}
+
+.as-login{border:0!important;border-radius:13px!important;padding:12px 22px!important;color:#fff!important;font-weight:700!important;white-space:nowrap;background:linear-gradient(100deg,#3a7df5,#8b30f4)!important}
+
+.as-course-menu{left:50%!important;transform:translateX(-50%);width:690px;padding:18px;border:1px solid #e6ebf4;border-radius:18px;box-shadow:0 20px 48px rgba(23,48,96,.14)}
+
+.as-course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+
+.as-course-card{display:flex;align-items:center;gap:11px;min-height:78px;padding:12px;border:1px solid #edf0f6;border-radius:13px;background:#fff;color:#172958;text-decoration:none;transition:.15s ease}
+
+.as-course-card:hover{background:#f6f9ff;border-color:#dce7ff;transform:translateY(-1px)}
+
+.as-course-icon{width:42px;height:42px;flex:0 0 42px;border-radius:11px;background:#edf4ff;color:#1267f3;display:grid;place-items:center;font-size:19px;font-weight:800}
+
+.as-course-icon.orange{background:#fff0eb;color:#e84b27}.as-course-icon.purple{background:#f4eaff;color:#8429ef}
+
+.as-course-card strong{display:block;font-size:13px;line-height:1.25;color:#102252}.as-course-card small{display:block;margin-top:3px;font-size:10px;line-height:1.25;color:#7b89a5}
+
+@media(max-width:1199px){.as-nav-container{padding-left:22px;padding-right:22px}.as-brand{margin-right:12px}.as-main-links{gap:1px}.as-main-links .nav-link{padding:10px 11px!important}}
+
+@media(max-width:991px){.as-navbar{min-height:72px}.as-brand strong{font-size:23px}.as-book{width:50px;flex-basis:50px}.as-book:before,.as-book:after{width:23px;height:36px}.navbar-collapse{padding:12px 0 16px}.as-main-links{align-items:stretch!important}.as-course-menu{position:static!important;transform:none!important;width:100%;margin:5px 0 8px}.as-course-grid{grid-template-columns:1fr 1fr}.as-login{margin-top:8px}}
+
+@media(max-width:600px){.as-nav-container{padding-left:14px;padding-right:14px}.as-brand small{display:none}.as-course-grid{grid-template-columns:1fr}}
+
+</style><style id="course-banner-style">
+
+.course-banner{
+
+  padding:0!important;
+
+  overflow:hidden;
+
+  /\* border-radius:20px!important; \*/
+
+  background:#fff!important;
+
+  border:1px solid #e3e7f0!important;
+
+}
+
+.course-banner img{
+
+  display:block;
+
+  width:100%;
+
+  height:auto;
+
+  object-fit:cover;
+
+}
+
+@media(max-width:800px){
+
+  .course-banner{border-radius:14px!important}
+
+  .course-banner img{min-height:220px;object-fit:cover;object-position:center}
+
+}
+
+</style><style>.layout>aside{top:80px!important}.lesson-main{padding:24px 35px 60px;max-width:1200px;margin:auto}.hero{padding:32px;margin-bottom:20px;border-radius:16px}.bloc{background:white;border:1px solid #e6e9f0;border-radius:13px;padding:25px;margin-bottom:16px;scroll-margin-top:95px}.bloc h2{font-size:23px;color:#152354;margin-bottom:18px}.bloc h3{font-size:17px;color:#293a61;margin-top:20px}.bloc table{width:100%;border-collapse:collapse;margin:16px 0;display:table}.bloc td,.bloc th{padding:10px;border:1px solid #e1e6f0;text-align:left;overflow-wrap:anywhere}.bloc th{background:#edf4ff;color:#152354}.diagram{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0}.diagram span{background:#edf4ff;border:1px solid #cbdaf7;border-radius:10px;padding:15px;text-align:center;color:#152354}.diagram b{color:#315eea}pre{background:#152354;color:#fff;padding:18px;border-radius:10px}details{padding:12px;background:#f2f5ff;border-radius:8px;margin:12px 0}summary{cursor:pointer;font-weight:700;color:#315eea}@media(max-width:800px){.lesson-main{padding:15px}.bloc{padding:15px}.layout aside nav{display:flex}.bloc td,.bloc th{padding:6px;font-size:13px}}</style><style>figure{margin:20px 0;text-align:center}figcaption{font-size:13px;color:#68758e;margin-top:8px} .bloc code{overflow-wrap:anywhere}</style><style>.er{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0}.entity{min-width:155px;border:1px solid #b8c9eb;border-radius:9px;overflow:hidden;text-align:left;background:#fff}.entity strong{display:block;background:#244fc8;color:white;padding:9px 14px}.entity div{padding:4px 14px}.edge{display:flex;align-items:center;gap:7px;color:#152354}.edge b{border:1px solid #b8c9eb;background:#edf4ff;border-radius:30px;padding:8px}.edge span{font-weight:700}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.steps>div{background:#edf4ff;padding:14px;border-radius:9px}.steps p{margin:6px 0 0}.concept-text{white-space:pre-wrap;background:#edf4ff;padding:12px;border-radius:8px}.bloc details .bloc{padding:12px;margin-top:12px}@media(max-width:600px){.er{flex-direction:column}.edge{flex-direction:column}}</style></head><body><nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top as-navbar">
+<div class="container-fluid as-nav-container">
+<a class="navbar-brand as-brand" href="../../../index.html">
+<span aria-hidden="true" class="as-book"></span>
+<span>
+<strong>AsTech<span>AI</span></strong>
+<small>IT Learning Platform</small>
+</span>
+</a>
+<button aria-controls="asMainNavbar" aria-expanded="false" aria-label="Afficher la navigation" class="navbar-toggler" data-bs-target="#asMainNavbar" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="asMainNavbar">
+<ul class="navbar-nav mx-auto align-items-lg-center as-main-links">
+<li class="nav-item">
+<a class="nav-link" href="../../../index.html">Accueil</a>
+</li>
+<li class="nav-item dropdown position-static">
+<a aria-expanded="false" class="nav-link dropdown-toggle active" data-bs-auto-close="outside" data-bs-toggle="dropdown" href="#" role="button">Cours</a>
+<div class="dropdown-menu as-course-menu">
+<div class="as-course-grid">
+<a class="as-course-card" href="../../../cours/gestion-ordinateurs/index.html">
+<span class="as-course-icon">▣</span>
+<span><strong>Gestion d’ordinateurs</strong><small>Windows, Linux, virtualisation et administration</small></span>
+</a>
+<a class="as-course-card" href="https://asma-aouichat.github.io/microsoft365-learning-hub/">
+<span class="as-course-icon orange">M</span>
+<span><strong>Microsoft 365 Hub</strong><small>Outils et environnement Microsoft 365</small></span>
+</a>
+<a class="as-course-card" href="../../mathematiques-resolution-probleme/index.html"><span class="as-course-icon purple">∑</span><span><strong>Mathématiques — Résolution de problème</strong></span></a><a aria-current="page" class="as-course-card" href="../index.html"><span class="as-course-icon">◎</span><span><strong>SQL — Bases de données</strong><small>MySQL et requêtes relationnelles</small></span></a></div>
+</div>
+</li>
+<li class="nav-item"><a class="nav-link" href="../../../projets/index.html">Projets</a></li>
+<li class="nav-item"><a class="nav-link" href="../../../index.html#apropos">À propos</a></li>
+<li class="nav-item"><a class="nav-link" href="../../../index.html#ressources">Ressources</a></li>
+</ul>
+<form class="d-none d-xl-flex as-search" onsubmit="return false;" role="search">
+<span aria-hidden="true">⌕</span>
+<input aria-label="Rechercher" placeholder="Rechercher..." type="search"/>
+</form>
+<a class="btn as-login" href="../../../connexion/index.html">♙   Connexion</a>
+</div>
+</div>
+</nav><div class="layout"><aside><div class="brand"><strong>SQL</strong><span>Leçon 02</span></div><a href="../index.html">← Plan du cours</a><nav class="mt-3"><a href="#m1"><b>01</b><span>La modélisation</span></a><a href="#m2"><b>02</b><span>Cycle de vie et étapes de construction</span></a><a href="#m3"><b>03</b><span>Méthodologies EA et UML</span></a><a href="#m4"><b>04</b><span>Entités, occurrences et attributs</span></a><a href="#m5"><b>05</b><span>Identifiant et clé primaire</span></a><a href="#m6"><b>06</b><span>Associations</span></a><a href="#m7"><b>07</b><span>Cardinalités</span></a><a href="#m8"><b>08</b><span>Exemple complet : inscriptions</span></a><a href="#exercices"><b>09</b><span>Exercices de modélisation</span></a><a href="#normalisation"><b>10</b><span>Normalisation (complément)</span></a></nav></aside><main class="lesson-main"><header class="hero"><small>SQL · Leçon 02</small><h1>Modélisation et normalisation</h1><p>Apprendre à concevoir une base de données avant de programmer. Aucun prérequis en SQL.</p></header><section class="bloc"><h2>Objectifs pédagogiques</h2><ul><li>Expliquer le rôle de la modélisation et les étapes de construction.</li><li>Distinguer EA et UML.</li><li>Identifier les entités, attributs et identifiants.</li><li>Représenter les associations et déterminer les cardinalités.</li></ul></section><section class="bloc" id="m1"><h2>01 La modélisation</h2><p>La modélisation représente les données d’un système réel avant de créer la base de données. Elle transforme une réalité (école, magasin, bibliothèque) en objets, propriétés et relations.</p><ul><li>Réduire les erreurs de conception.</li><li>Éviter les répétitions inutiles.</li><li>Faciliter la communication avec le client et l’équipe.</li><li>Préparer le futur schéma relationnel.</li></ul><p><strong>Exemple :</strong> une école souhaite connaître les étudiants, les cours et les inscriptions. Avant de choisir un logiciel, on identifie les informations utiles et les règles de gestion.</p></section><section class="bloc" id="m2"><h2>02 Cycle de vie et étapes de construction</h2><div class="steps"><div><b>1. Analyse des besoins</b><p>Identifier les données, utilisateurs et règles de gestion.</p></div><div><b>2. Modélisation conceptuelle</b><p>Construire le MCD : entités, attributs, associations et cardinalités.</p></div><div><b>3. Modèle logique</b><p>Transformer le modèle en tables et identifiants liés ; normaliser.</p></div><div><b>4. Modèle physique</b><p>Choisir les types, index et contraintes dans le SGBD.</p></div><div><b>5. Implémentation</b><p>Créer la base dans le SGBD.</p></div><div><b>6. Tests et maintenance</b><p>Valider, sauvegarder, sécuriser et faire évoluer la base.</p></div></div><p>Le cycle est itératif : un nouveau besoin peut conduire à revoir le modèle. Dans cette leçon, nous travaillons principalement sur les deux premières étapes. Aucun logiciel ni commande SQL n’est nécessaire.</p></section><section class="bloc" id="m3"><h2>03 Méthodologies EA et UML</h2><p>Le modèle Entité–Association (EA ou ER) est particulièrement adapté à la conception des bases de données. UML est un langage de modélisation du génie logiciel ; son diagramme de classes peut aussi représenter les données.</p><table><tr><th>Concept</th><th>EA</th><th>UML</th></tr><tr><td>Objet</td><td>Entité</td><td>Classe</td></tr><tr><td>Propriété</td><td>Attribut</td><td>Attribut</td></tr><tr><td>Lien</td><td>Association</td><td>Association</td></tr><tr><td>Quantité de liens</td><td>Cardinalité</td><td>Multiplicité</td></tr><tr><td>Usage</td><td>Conception de BD</td><td>Conception logicielle</td></tr></table><p>Nous utilisons ici la notation EA : la cardinalité placée près d’une entité décrit la participation d’une occurrence de cette entité.</p></section><section class="bloc" id="m4"><h2>04 Entités, occurrences et attributs</h2><p>Une entité représente une personne, un objet, un événement ou un concept dont on souhaite mémoriser des informations. Une occurrence est un exemple particulier de cette entité. Un attribut décrit une propriété.</p><div class="er"><div class="entity"><strong>ÉTUDIANT</strong><div>🔑 id_etudiant</div><div>nom</div><div>prenom</div><div>email</div><div>date_naissance</div></div><div class="entity"><strong>PRODUIT</strong><div>🔑 id_produit</div><div>designation</div><div>prix</div><div>quantite</div></div></div><p>Par exemple, Lina est une occurrence de l’entité ÉTUDIANT ; son prénom est une valeur de l’attribut prenom.</p><h3>Comment représenter une entité ?</h3><ol><li>Choisir un nom clair, généralement au singulier.</li><li>Lister les attributs utiles au système.</li><li>Choisir un identifiant unique.</li></ol></section><section class="bloc" id="m5"><h2>05 Identifiant et clé primaire</h2><p>La clé primaire est un attribut ou un ensemble d’attributs permettant de distinguer chaque occurrence. Au niveau conceptuel, on parle aussi d’identifiant.</p><div class="er"><div class="entity"><strong>CLIENT</strong><div>🔑 id_client</div><div>nom</div><div>email</div><div>telephone</div></div></div><table><tr><th>id_client</th><th>nom</th></tr><tr><td>1001</td><td>Martin</td></tr><tr><td>1002</td><td>Martin</td></tr></table><p>Deux clients peuvent porter le même nom, mais pas le même identifiant. Une bonne clé est unique, non nulle (toujours renseignée), stable, minimale et simple.</p></section><section class="bloc" id="m6"><h2>06 Associations</h2><p>Une association est un lien logique entre des entités. Elle s’exprime souvent par un verbe : un client passe une commande, un employé travaille dans un département.</p><figure><div class="er"><div class="entity"><strong>CLIENT</strong><div>🔑 id_client</div><div>nom</div></div><div class="edge"><span>0,N</span><b>Passe</b><span>1,1</span></div><div class="entity"><strong>COMMANDE</strong><div>🔑 id_commande</div><div>date</div></div></div><figcaption>Modèle Entité–Association : {a} — {b}</figcaption></figure><p>Le lien représente une règle de gestion, et non une instruction informatique.</p></section><section class="bloc" id="m7"><h2>07 Cardinalités</h2><p>La cardinalité précise le nombre minimal et maximal de participations d’une occurrence à une association. Le minimum indique si la participation est facultative ou obligatoire.</p><table><tr><th>Notation</th><th>Lecture</th></tr><tr><td>0,1</td><td>Zéro ou une fois</td></tr><tr><td>1,1</td><td>Exactement une fois</td></tr><tr><td>0,N</td><td>Zéro, une ou plusieurs fois</td></tr><tr><td>1,N</td><td>Au moins une fois</td></tr></table><h3>1:1 — Un à un</h3><figure><div class="er"><div class="entity"><strong>PERSONNE</strong><div>🔑 id_personne</div><div>nom</div></div><div class="edge"><span>0,1</span><b>Possède</b><span>1,1</span></div><div class="entity"><strong>PASSEPORT</strong><div>🔑 id_passeport</div><div>numero</div></div></div><figcaption>Modèle Entité–Association : {a} — {b}</figcaption></figure><p>Une personne possède au maximum un passeport dans ce système ; chaque passeport appartient à une personne.</p><h3>1:N — Un à plusieurs</h3><figure><div class="er"><div class="entity"><strong>CLIENT</strong><div>🔑 id_client</div><div>nom</div></div><div class="edge"><span>0,N</span><b>Passe</b><span>1,1</span></div><div class="entity"><strong>COMMANDE</strong><div>🔑 id_commande</div><div>date</div></div></div><figcaption>Modèle Entité–Association : {a} — {b}</figcaption></figure><p>Un client peut ne passer aucune commande ou en passer plusieurs. Chaque commande appartient à un seul client.</p><h3>N:M — Plusieurs à plusieurs</h3><figure><div class="er"><div class="entity"><strong>ÉTUDIANT</strong><div>🔑 id_etudiant</div><div>nom</div></div><div class="edge"><span>0,N</span><b>S’inscrit</b><span>0,N</span></div><div class="entity"><strong>COURS</strong><div>🔑 id_cours</div><div>titre</div></div></div><figcaption>Modèle Entité–Association : {a} — {b}</figcaption></figure><p>Un étudiant peut suivre plusieurs cours ; un cours peut accueillir plusieurs étudiants. Pour déterminer chaque cardinalité, prendre une seule occurrence et demander : au minimum combien ? au maximum combien ?</p></section><section class="bloc" id="m8"><h2>08 Exemple complet : inscriptions</h2><p>Une école souhaite conserver la date et la note de chaque inscription. Ces informations concernent le lien entre un étudiant et un cours, et non l’étudiant ou le cours pris isolément.</p><figure><div class="er"><div class="entity"><strong>ÉTUDIANT</strong><div>🔑 id_etudiant</div><div>nom</div><div>email</div></div><div class="edge"><span>1,N</span><b>Effectue</b><span>1,1</span></div><div class="entity"><strong>INSCRIPTION</strong><div>🔑 id_inscription</div><div>date_inscription</div><div>note</div></div></div><figcaption>Modèle Entité–Association : {a} — {b}</figcaption></figure><figure><div class="er"><div class="entity"><strong>INSCRIPTION</strong><div>🔑 id_inscription</div><div>date_inscription</div><div>note</div></div><div class="edge"><span>1,1</span><b>Concerne</b><span>0,N</span></div><div class="entity"><strong>COURS</strong><div>🔑 id_cours</div><div>titre</div><div>heures</div></div></div><figcaption>Modèle Entité–Association : {a} — {b}</figcaption></figure><p>L’entité INSCRIPTION permet de représenter deux associations de type 1:N. Ici, on suppose que chaque étudiant doit avoir au moins une inscription, comme dans l’exemple complet des diapositives. Le passage aux tables sera étudié après la conception.</p></section><section class="bloc" id="exercices"><h2>09 Exercices de modélisation</h2><p>Partie 1 : entités et attributs. Partie 2 : associations et cardinalités. Les attributs non précisés dans les énoncés sont des propositions.</p><h3>Parc automobile</h3><p>Une entreprise enregistre l’immatriculation unique, la marque, le modèle, la couleur, l’année, le prix et le kilométrage de chaque voiture.</p><p>Identifier l’entité, sa clé primaire et ses attributs. Dessiner le MCD.</p><details><summary>Afficher le corrigé</summary><div class="er"><div class="entity"><strong>VOITURE</strong><div>🔑 immatriculation</div><div>marque</div><div>modele</div><div>couleur</div><div>annee</div><div>prix</div><div>kilometrage</div></div></div></details><h3>Livres</h3><p>Une bibliothèque enregistre l’ISBN unique, le titre, l’auteur, l’année de publication et le genre.</p><p>Identifier l’entité, sa clé primaire et ses attributs. Dessiner le MCD.</p><details><summary>Afficher le corrigé</summary><div class="er"><div class="entity"><strong>LIVRE</strong><div>🔑 ISBN</div><div>titre</div><div>auteur</div><div>annee_publication</div><div>genre</div></div></div></details><h3>Produits</h3><p>Un magasin enregistre la référence unique, le nom, la description, le prix, le stock et la catégorie.</p><p>Identifier l’entité, sa clé primaire et ses attributs. Dessiner le MCD.</p><details><summary>Afficher le corrigé</summary><div class="er"><div class="entity"><strong>PRODUIT</strong><div>🔑 reference</div><div>nom</div><div>description</div><div>prix</div><div>stock</div><div>categorie</div></div></div></details><h3>Concessionnaire</h3><p>Un client peut acheter plusieurs voitures ou aucune. Une voiture est vendue à un seul client.</p><p>Identifier les entités, proposer des attributs et des identifiants, déterminer les cardinalités et dessiner le MCD.</p><details><summary>Afficher le corrigé</summary><figure><div class="er"><div class="entity"><strong>CLIENT</strong><div>🔑 id_client</div><div>nom</div></div><div class="edge"><span>0,N</span><b>Achète</b><span>1,1</span></div><div class="entity"><strong>VOITURE</strong><div>🔑 id_voiture</div><div>marque</div></div></div><figcaption>Modèle Entité–Association : {a} — {b}</figcaption></figure></details><h3>Étudiants et cours</h3><p>Chaque étudiant suit au moins un cours ; chaque cours est suivi par au moins un étudiant.</p><p>Identifier les entités, proposer des attributs et des identifiants, déterminer les cardinalités et dessiner le MCD.</p><details><summary>Afficher le corrigé</summary><figure><div class="er"><div class="entity"><strong>ÉTUDIANT</strong><div>🔑 id_etudiant</div><div>nom</div></div><div class="edge"><span>1,N</span><b>Suit</b><span>1,N</span></div><div class="entity"><strong>COURS</strong><div>🔑 id_cours</div><div>titre</div></div></div><figcaption>Modèle Entité–Association : {a} — {b}</figcaption></figure></details><h3>Départements</h3><p>Un employé travaille dans un seul département. Chaque département possède au moins un employé.</p><p>Identifier les entités, proposer des attributs et des identifiants, déterminer les cardinalités et dessiner le MCD.</p><details><summary>Afficher le corrigé</summary><figure><div class="er"><div class="entity"><strong>EMPLOYÉ</strong><div>🔑 id_employe</div><div>nom</div></div><div class="edge"><span>1,1</span><b>Travaille dans</b><span>1,N</span></div><div class="entity"><strong>DÉPARTEMENT</strong><div>🔑 id_departement</div><div>nom</div></div></div><figcaption>Modèle Entité–Association : {a} — {b}</figcaption></figure></details><h3>Patients et médecins</h3><p>Un patient peut consulter plusieurs médecins ou aucun. Un médecin peut consulter plusieurs patients ou aucun.</p><p>Identifier les entités, proposer des attributs et des identifiants, déterminer les cardinalités et dessiner le MCD.</p><details><summary>Afficher le corrigé</summary><figure><div class="er"><div class="entity"><strong>PATIENT</strong><div>🔑 id_patient</div><div>nom</div></div><div class="edge"><span>0,N</span><b>Consulte</b><span>0,N</span></div><div class="entity"><strong>MÉDECIN</strong><div>🔑 id_medecin</div><div>nom</div></div></div><figcaption>Modèle Entité–Association : {a} — {b}</figcaption></figure></details><h3>Commandes et produits</h3><p>Une commande contient au moins un produit. Un produit peut apparaître dans plusieurs commandes ou aucune.</p><p>Identifier les entités, proposer des attributs et des identifiants, déterminer les cardinalités et dessiner le MCD.</p><details><summary>Afficher le corrigé</summary><figure><div class="er"><div class="entity"><strong>COMMANDE</strong><div>🔑 id_commande</div><div>date</div></div><div class="edge"><span>1,N</span><b>Contient</b><span>0,N</span></div><div class="entity"><strong>PRODUIT</strong><div>🔑 id_produit</div><div>nom</div></div></div><figcaption>Modèle Entité–Association : {a} — {b}</figcaption></figure></details><h3>Bibliothèque</h3><p>Un livre peut être emprunté plusieurs fois ou jamais. Chaque emprunt concerne exactement un livre.</p><p>Identifier les entités, proposer des attributs et des identifiants, déterminer les cardinalités et dessiner le MCD.</p><details><summary>Afficher le corrigé</summary><figure><div class="er"><div class="entity"><strong>LIVRE</strong><div>🔑 id_livre</div><div>titre</div></div><div class="edge"><span>0,N</span><b>Concerne</b><span>1,1</span></div><div class="entity"><strong>EMPRUNT</strong><div>🔑 id_emprunt</div><div>date</div></div></div><figcaption>Modèle Entité–Association : {a} — {b}</figcaption></figure></details><h3>Employé / Responsable — association récursive</h3><p>Un employé peut superviser plusieurs employés. Chaque employé peut avoir au maximum un responsable. Identifier l’entité, les deux rôles et les cardinalités.</p><details><summary>Afficher le corrigé</summary><div class="er"><div class="entity"><strong>EMPLOYÉ</strong><div>🔑 id_employe</div><div>nom</div></div></div><svg aria-label="Association récursive : responsable zéro à N, subordonné zéro à un" role="img" style="max-width:420px;width:100%" viewbox="0 0 340 105"><path d="M90 10 V65 H250 V10" fill="none" stroke="#315eea" stroke-width="2"></path><g fill="#152354" font-size="12"><text x="5" y="25">Responsable</text><text x="95" y="45">0,N</text><text x="255" y="25">Subordonné</text><text x="220" y="45">0,1</text><text x="140" y="85">Supervise</text></g></svg><p>Une seule entité joue deux rôles. Un responsable supervise zéro à plusieurs employés ; un subordonné a zéro ou un responsable.</p></details></section><section class="bloc" id="normalisation"><h2>10 Pour aller plus loin : normalisation</h2><p>Cette partie complémentaire peut être étudiée après le passage au modèle logique. Elle ne fait pas partie des notions détaillées dans les diapositives de modélisation.</p><p>La normalisation consiste à organiser les informations pour limiter les répétitions et les incohérences. Par exemple, plutôt que répéter le nom d’un étudiant dans chaque inscription, on conserve son nom une seule fois et on utilise son identifiant pour le retrouver.</p><details><summary>Approfondir les dépendances et les formes normales</summary><section class="bloc" id="s4"><h2>Redondance et dépendances fonctionnelles</h2><p>La normalisation vise à limiter les répétitions inutiles et à préserver l’intégrité des données.</p><h3>Exemple de table initiale</h3><table class="table table-bordered"><tr><th>Étudiant</th><th>Nom</th><th>Cours</th><th>Titre</th><th>Prof</th><th>Nom prof</th><th>Note</th></tr><tr><td>E01</td><td>Lina</td><td>C01</td><td>SQL</td><td>P01</td><td>Roy</td><td>85</td></tr><tr><td>E02</td><td>Adam</td><td>C01</td><td>SQL</td><td>P01</td><td>Roy</td><td>90</td></tr><tr><td>E01</td><td>Lina</td><td>C02</td><td>Web</td><td>P01</td><td>Roy</td><td>88</td></tr></table><ul><li>Modification : changer le nom du professeur exige plusieurs mises à jour.</li><li>Insertion : ajouter un cours sans étudiant est difficile.</li><li>Suppression : supprimer la dernière inscription peut faire perdre les informations du cours.</li></ul><h3>Dépendance fonctionnelle</h3><p>X → Y signifie que deux lignes ayant la même valeur de X doivent avoir la même valeur de Y, selon les règles métier.</p><div class="concept-text">id_etudiant → nom_etudiant
+id_cours → titre, id_prof
+id_prof → nom_prof
+(id_etudiant, id_cours) → note</div><p>Hypothèses : un seul professeur par cours et une seule note par inscription. Une dépendance partielle concerne une partie d’une clé composée ; une dépendance transitive passe par un attribut intermédiaire.</p></section><section class="bloc" id="s5"><h2>Première, deuxième et troisième formes normales</h2><p>Complément pédagogique AsTechAI : progression de la normalisation sur l’exemple des inscriptions.</p><h3>1FN — Première forme normale</h3><p>Chaque cellule contient une valeur unique du domaine, sans liste de cours dans une cellule ni groupes répétitifs. On crée une ligne par inscription. La table initiale de la section précédente respecte cette règle.</p><h3>2FN — Deuxième forme normale</h3><p>La table est en 1FN et chaque attribut non premier dépend entièrement de chaque clé candidate, sans dépendance partielle. Ici, le nom dépend seulement de l’étudiant et le titre seulement du cours.</p><div class="concept-text">ETUDIANT (id_etudiant PK, nom)
+COURS (id_cours PK, titre, id_prof, nom_prof)
+INSCRIPTION (id_etudiant PK/FK, id_cours PK/FK, note)</div><h3>3FN — Troisième forme normale</h3><p>Dans cet exemple, il faut éliminer la dépendance transitive id_cours → id_prof → nom_prof. On sépare les informations du professeur.</p><div class="concept-text">PROFESSEUR (id_prof PK, nom_prof)
+COURS (id_cours PK, titre, id_prof FK)
+ETUDIANT (id_etudiant PK, nom)
+INSCRIPTION (id_etudiant PK/FK, id_cours PK/FK, note)</div><p>Formellement, pour toute dépendance non triviale X → A, X doit être une superclé ou A doit appartenir à une clé candidate.</p><h3>Résultat final</h3><div class="concept-text">PROFESSEUR 1 ─── N COURS
+ETUDIANT   1 ─── N INSCRIPTION N ─── 1 COURS</div><p>La décomposition conserve les informations et permet de reconstruire les inscriptions en rapprochant les informations grâce aux identifiants. La dénormalisation consiste à réintroduire volontairement certaines redondances pour des besoins de performance, après analyse.</p></section></details></section><p><a class="btn btn-outline-primary" href="lecon-01.html">← Leçon 01</a> <a class="btn btn-primary" href="../index.html">Plan du cours</a></p></main></div><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script></body></html>

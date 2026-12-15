@@ -109,7 +109,7 @@ html{scroll-behavior:smooth}body{background:#f5f7fc;color:var(--ink);font-family
 </div>
 </div>
 </nav>
-<header class="lesson-hero"><div class="hero-eyebrow"><span class="hero-dot"></span> 420-E04-UC · INSTALLATION ET GESTION D’ORDINATEURS</div><div class="hero-grid"><div><div class="hero-kicker">LEÇON 27 <span>·</span> LINUX / BASH</div><h1>Rédaction de scripts <em>sous Linux</em></h1><p>Apprenez à créer des scripts Bash fiables, des premières variables à l’automatisation de tâches d’administration.</p><div class="hero-tags"><span>10 chapitres</span><span>21 exercices</span><span>Exemples pratiques</span></div></div><div aria-label="Exemple de terminal Bash" class="hero-terminal"><div class="terminal-top"><span class="lights"><i></i><i></i><i></i></span><span>terminal — bash</span></div><div class="terminal-code"><span class="comment"># Mon premier script</span><br/><span class="prompt">$</span> bash bonjour.sh<br/><span class="output">Bonjour depuis Linux !</span><br/><span class="prompt">$</span> <span class="cursor">▌</span></div></div></div></header><main class="wrap" id="contenu"><article class="panel intro"><h2>Objectifs pédagogiques</h2><p>Créer, exécuter, documenter et tester des scripts Bash fiables afin d’automatiser des opérations courantes d’administration Linux. Les manipulations doivent être réalisées sur une machine virtuelle ou dans un environnement de test.</p><h2>Sommaire</h2><ol class="toc">
+<header class="lesson-hero"><div class="hero-eyebrow"><span class="hero-dot"></span> 420-E04-UC · INSTALLATION ET GESTION D’ORDINATEURS</div><div class="hero-grid"><div><div class="hero-kicker">LEÇON 27 <span>·</span> LINUX / BASH</div><h1>Rédaction de scripts <em>sous Linux</em></h1><p>Apprenez à créer des scripts Bash fiables, des premières variables à l’automatisation de tâches d’administration.</p><div class="hero-tags"><span>10 chapitres</span><span>22 exercices</span><span>Exemples pratiques</span></div></div><div aria-label="Exemple de terminal Bash" class="hero-terminal"><div class="terminal-top"><span class="lights"><i></i><i></i><i></i></span><span>terminal — bash</span></div><div class="terminal-code"><span class="comment"># Mon premier script</span><br/><span class="prompt">$</span> bash bonjour.sh<br/><span class="output">Bonjour depuis Linux !</span><br/><span class="prompt">$</span> <span class="cursor">▌</span></div></div></div></header><main class="wrap" id="contenu"><article class="panel intro"><h2>Objectifs pédagogiques</h2><p>Créer, exécuter, documenter et tester des scripts Bash fiables afin d’automatiser des opérations courantes d’administration Linux. Les manipulations doivent être réalisées sur une machine virtuelle ou dans un environnement de test.</p><h2>Sommaire</h2><ol class="toc">
 <li><a href="#s1">Introduction aux scripts Shell</a></li>
 <li><a href="#s2">Création et exécution d’un script Bash</a></li>
 <li><a href="#s3">Variables et interaction avec l’utilisateur</a></li>
@@ -236,30 +236,30 @@ Statut : En attente</code></pre>
 <div class="tip"><strong>Contrainte pédagogique :</strong> n’utilisez ni conditions, ni boucles, ni fonctions. La validation automatique sera abordée dans les prochaines sections.</div>
 <details class="solution-33"><summary>Afficher / masquer la solution proposée</summary><p>Corrigé pour les scénarios valides uniquement. Les erreurs ne sont pas encore traitées automatiquement.</p><div class="code-head"><span>configurer_employe.sh</span><button class="copy" type="button">Copier</button></div><pre><code>#!/usr/bin/env bash
 # À exécuter uniquement dans une VM de test avec deux arguments valides.
-entreprise=&quot;Tech Solutions&quot;
-repertoire_base=&quot;/srv/employes&quot;
+entreprise="Tech Solutions"
+repertoire_base="/srv/employes"
 permissions=750
-statut=&quot;En attente&quot;
-utilisateur=&quot;$1&quot;
-groupe=&quot;$2&quot;
-read -r -p &quot;Nom complet : &quot; nom_complet
-read -r -p &quot;Service : &quot; service
-read -r -p &quot;Permissions souhaitées : &quot; permissions
-repertoire_travail=&quot;$repertoire_base/$utilisateur&quot;
-echo &quot;=== CONFIGURATION D’UN EMPLOYÉ ===&quot;
-printf &#x27;Entreprise : %s\nNom complet : %s\nUtilisateur : %s\nGroupe : %s\nService : %s\nRépertoire : %s\nPermissions : %s\n&#x27; &quot;$entreprise&quot; &quot;$nom_complet&quot; &quot;$utilisateur&quot; &quot;$groupe&quot; &quot;$service&quot; &quot;$repertoire_travail&quot; &quot;$permissions&quot;
-printf &#x27;Nombre d’arguments : %s\n&#x27; &quot;$#&quot;
-printf &#x27;Argument : %s\n&#x27; &quot;$@&quot;
-printf &#x27;Statut : %s\n&#x27; &quot;$statut&quot;
-groupadd -- &quot;$groupe&quot;
-useradd -m -c &quot;$nom_complet&quot; -g &quot;$groupe&quot; -- &quot;$utilisateur&quot;
-mkdir -p -- &quot;$repertoire_travail&quot;
-chown -- &quot;$utilisateur:$groupe&quot; &quot;$repertoire_travail&quot;
-chmod -- &quot;$permissions&quot; &quot;$repertoire_travail&quot;
-statut=&quot;Configuration terminée&quot;
-printf &#x27;Statut : %s\n&#x27; &quot;$statut&quot;
-id -- &quot;$utilisateur&quot;
-ls -ld -- &quot;$repertoire_travail&quot;
+statut="En attente"
+utilisateur="$1"
+groupe="$2"
+read -r -p "Nom complet : " nom_complet
+read -r -p "Service : " service
+read -r -p "Permissions souhaitées : " permissions
+repertoire_travail="$repertoire_base/$utilisateur"
+echo "=== CONFIGURATION D’UN EMPLOYÉ ==="
+printf 'Entreprise : %s\nNom complet : %s\nUtilisateur : %s\nGroupe : %s\nService : %s\nRépertoire : %s\nPermissions : %s\n' "$entreprise" "$nom_complet" "$utilisateur" "$groupe" "$service" "$repertoire_travail" "$permissions"
+printf 'Nombre d’arguments : %s\n' "$#"
+printf 'Argument : %s\n' "$@"
+printf 'Statut : %s\n' "$statut"
+groupadd -- "$groupe"
+useradd -m -c "$nom_complet" -g "$groupe" -- "$utilisateur"
+mkdir -p -- "$repertoire_travail"
+chown -- "$utilisateur:$groupe" "$repertoire_travail"
+chmod -- "$permissions" "$repertoire_travail"
+statut="Configuration terminée"
+printf 'Statut : %s\n' "$statut"
+id -- "$utilisateur"
+ls -ld -- "$repertoire_travail"
 </code></pre></details></div>
 </section>
 <section class="panel lesson section" id="s4"><h2 class="chapter-title"><span class="num">04</span>Opérateurs et structures conditionnelles</h2><h3>Pourquoi utiliser une condition ?</h3><p>Une structure conditionnelle permet d’exécuter différentes commandes selon qu’un test est vrai ou faux. En Bash, <code>if</code> ouvre la condition, <code>then</code> commence les commandes à exécuter et <code>fi</code> termine la structure.</p><h3>Syntaxe générale : if / else / elif</h3><div class="code-head"><span>Structure conditionnelle</span><button class="copy" type="button">Copier</button></div><pre><code>if [[ condition1 ]]; then
@@ -290,7 +290,148 @@ case "$choix" in
 esac</code></pre>
 <div class="exercise"><strong class="exercise-title">Exercice 4.1 — Conditions</strong><p>Écrivez un script qui demande un chemin et affiche s’il correspond à un fichier, à un dossier ou à une autre situation.</p></div>
 <div class="exercise"><strong class="exercise-title">Exercice 4.2 — Choix</strong><p>Écrivez un script qui lit un choix (1 : date, 2 : utilisateur, 3 : répertoire courant) et utilise case pour exécuter la commande correspondante ; prévoyez un message pour tout autre choix.</p></div>
-</section>
+<div class="exercise" id="exercice-4-3"><strong class="exercise-title">Exercice 4.3 — Gestion sécurisée des comptes utilisateurs et des permissions sous Linux</strong>
+<p><strong>Contexte :</strong> Tech Solutions souhaite améliorer le script de l’exercice 3.3. Cette première version ne valide ni les arguments, ni les saisies, ni l’existence des ressources, et peut annoncer un succès malgré un échec. Développez <code>~/scripts/gestion_employes.sh</code> pour résoudre ces problèmes.</p>
+<h3>1. Initialisation et validation des arguments</h3><div class="table-wrap"><table><thead><tr><th>Variable</th><th>Valeur initiale</th></tr></thead><tbody><tr><td>entreprise</td><td>Tech Solutions</td></tr><tr><td>repertoire_base</td><td>/srv/employes</td></tr><tr><td>permissions</td><td>750</td></tr><tr><td>statut</td><td>En attente</td></tr><tr><td>utilisateur</td><td>Premier argument</td></tr><tr><td>groupe</td><td>Deuxième argument</td></tr></tbody></table></div><p>Exigez exactement deux arguments : utilisez les comparaisons numériques pour distinguer les arguments manquants, excédentaires et le cas valide. Arrêtez le script en cas d’erreur. Refusez également les noms de comptes et groupes invalides (pour ce laboratoire : lettres minuscules, chiffres, tirets et soulignements, avec une lettre initiale).</p><pre><code>sudo bash gestion_employes.sh amine dev</code></pre>
+<h3>2. Validation des saisies</h3><p>Demandez le nom complet, le service et le niveau d’accès. Refusez les champs vides et tout niveau autre que 1, 2 ou 3. Utilisez if / elif / else pour déterminer les permissions.</p><div class="table-wrap"><table><tr><th>Niveau</th><th>Profil</th><th>Permissions</th></tr><tr><td>1</td><td>Privé</td><td>700</td></tr><tr><td>2</td><td>Consultation du groupe</td><td>750</td></tr><tr><td>3</td><td>Collaboratif</td><td>770</td></tr></table></div>
+<h3>3. Menu d’administration</h3><p>Utilisez case pour exécuter une seule opération et refuser tout choix invalide.</p><pre><code>========================================
+          TECH SOLUTIONS
+     MENU D’ADMINISTRATION LINUX
+========================================
+1. Créer un compte utilisateur
+2. Configurer un répertoire de travail
+3. Vérifier les informations d’un compte
+4. Vérifier un fichier ou un répertoire
+5. Modifier les permissions
+0. Quitter
+========================================
+Votre choix :</code></pre>
+<h3>4. Opérations d’administration</h3><ol><li><strong>Créer un compte :</strong> vérifiez le groupe avec getent group et le compte avec id. Ne modifiez pas un compte existant. Créez le groupe si nécessaire, puis le compte avec son dossier personnel et son groupe. Vérifiez la réussite des commandes.</li><li><strong>Configurer un répertoire :</strong> construisez le chemin /srv/employes/UTILISATEUR. Vérifiez l’existence du compte et du groupe. Distinguez un dossier existant, un autre type de ressource et un chemin absent. Refusez les liens symboliques. Créez le dossier absent, attribuez le propriétaire et le groupe et appliquez les permissions. Utilisez -d, -e, ! et &amp;&amp;.</li><li><strong>Vérifier le compte :</strong> distinguez les quatre combinaisons d’existence du compte et du groupe avec if / elif / else. Affichez les informations disponibles et vérifiez l’appartenance effective au groupe.</li><li><strong>Vérifier une ressource :</strong> demandez un chemin, refusez une saisie vide, distinguez fichier ordinaire, répertoire, autre type et ressource absente. Vérifiez la lecture par le compte exécutant le script. Utilisez -z, -e, -f, -d, -r et !.</li><li><strong>Modifier les permissions :</strong> vérifiez que le dossier de travail existe et n’est pas un lien symbolique. Demandez les nouvelles permissions et autorisez uniquement 700, 750 ou 770 avec ||. Vérifiez chmod et affichez ls -ld.</li><li><strong>Quitter (0) :</strong> terminez sans modification.</li></ol>
+<h3>5. Rapport et statut</h3><p>Attribuez un statut correspondant au résultat réel : Succès, Aucune modification, Erreur de validation, Échec ou Annulé. Affichez un rapport avec echo et printf.</p><pre><code>$ sudo bash gestion_employes.sh amine dev
+Nom complet : Amine Benali
+Service : Développement informatique
+Niveau d’accès (1-3) : 3
+[Menu affiché]
+Votre choix : 2
+[OK] Compte et groupe existants.
+[OK] Répertoire configuré.
+========================================
+         RAPPORT D’ADMINISTRATION
+========================================
+Entreprise   : Tech Solutions
+Employé      : Amine Benali
+Utilisateur  : amine
+Groupe       : dev
+Service      : Développement informatique
+Répertoire   : /srv/employes/amine
+Permissions  : 770
+Opération    : Configuration du répertoire
+Statut       : Succès</code></pre>
+<h3>6. Scénarios de test</h3><div class="table-wrap"><table><thead><tr><th>Test</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>0, 1 ou 3 arguments</td><td>Erreur</td></tr><tr><td>Nom complet vide</td><td>Erreur de validation</td></tr><tr><td>Niveau 0, 4 ou texte</td><td>Refus</td></tr><tr><td>Compte absent (option 1)</td><td>Création</td></tr><tr><td>Compte existant</td><td>Aucune modification</td></tr><tr><td>Groupe absent (option 1)</td><td>Création si compte absent</td></tr><tr><td>Dossier existant</td><td>Message informatif</td></tr><tr><td>Chemin fichier</td><td>Fichier détecté</td></tr><tr><td>Chemin absent</td><td>Ressource introuvable</td></tr><tr><td>Permissions 999</td><td>Refus</td></tr><tr><td>Permissions 770</td><td>Modification si dossier valide</td></tr><tr><td>Choix 9</td><td>Choix invalide</td></tr><tr><td>Choix 0</td><td>Annulé</td></tr></tbody></table></div><h3>7. Questions de compréhension</h3><ol><li>Pourquoi vérifier l’existence d’un utilisateur avant sa création ?</li><li>Quelle différence entre if, elif et else ?</li><li>Quelle différence entre -eq et == ?</li><li>Quelle différence entre -e, -f et -d ?</li><li>Quelle différence entre -z et -n ?</li><li>Quand utiliser &amp;&amp;, || et ! ?</li><li>Pourquoi case convient-il à un menu ?</li><li>Pourquoi vérifier le succès des commandes ?</li><li>Pourquoi -r peut-il donner un résultat différent avec sudo ?</li><li>Comment répéter le menu sans relancer le script ?</li></ol><p><strong>Livrables :</strong> script documenté, captures des tests, réponses et résultats de vérification.</p><div class="warning"><strong>Contraintes :</strong> VM dédiée, comptes fictifs, répertoire de base réservé au laboratoire et contrôlé par root. N’utilisez ni boucle ni fonction. Vérifiez la syntaxe avec bash -n avant toute exécution.</div><details class="solution-33"><summary>Afficher / masquer la solution proposée</summary><p>Corrigé pédagogique : le menu ne s’exécute qu’une fois. Les opérations nécessitant des privilèges sont réservées à la VM de test.</p><div class="code-head"><span>gestion_employes.sh</span><button class="copy" type="button">Copier</button></div><pre><code>#!/usr/bin/env bash
+entreprise="Tech Solutions"
+repertoire_base="/srv/employes"
+permissions=750
+statut="En attente"
+if [[ $# -lt 2 ]]; then
+  echo "Erreur : arguments manquants."; exit 1
+elif [[ $# -gt 2 ]]; then
+  echo "Erreur : trop d'arguments."; exit 1
+fi
+utilisateur="$1"
+groupe="$2"
+if [[ ! $utilisateur =~ ^[a-z][a-z0-9_-]*$ || ! $groupe =~ ^[a-z][a-z0-9_-]*$ ]]; then
+  echo "Erreur de validation : noms invalides."; exit 1
+fi
+repertoire_travail="$repertoire_base/$utilisateur"
+read -r -p "Nom complet : " nom_complet
+read -r -p "Service : " service
+if [[ -z "$nom_complet" || -z "$service" ]]; then
+  echo "Erreur de validation : champ vide."; exit 1
+fi
+read -r -p "Niveau d'accès (1-3) : " niveau
+if [[ "$niveau" == 1 ]]; then permissions=700
+elif [[ "$niveau" == 2 ]]; then permissions=750
+elif [[ "$niveau" == 3 ]]; then permissions=770
+else echo "Erreur de validation : niveau invalide."; exit 1
+fi
+printf '%s\n' '1. Créer un compte utilisateur' '2. Configurer un répertoire de travail' '3. Vérifier un compte' '4. Vérifier une ressource' '5. Modifier les permissions' '0. Quitter'
+read -r -p "Votre choix : " choix
+case "$choix" in
+  1)
+    operation="Création du compte"
+    if id "$utilisateur" &gt;/dev/null 2&gt;&amp;1; then
+      echo "Compte déjà existant."; statut="Aucune modification"
+    else
+      if getent group "$groupe" &gt;/dev/null; then
+        echo "Groupe déjà existant."
+      elif groupadd -- "$groupe"; then
+        echo "Groupe créé."
+      else
+        echo "Échec de création du groupe."; exit 1
+      fi
+      if useradd -m -c "$nom_complet" -g "$groupe" -- "$utilisateur"; then
+        statut="Succès"
+      else statut="Échec"; fi
+    fi ;;
+  2)
+    operation="Configuration du répertoire"
+    if ! id "$utilisateur" &gt;/dev/null 2&gt;&amp;1 || ! getent group "$groupe" &gt;/dev/null; then
+      statut="Erreur de validation"
+    elif [[ -L "$repertoire_base" || -L "$repertoire_travail" ]]; then
+      statut="Erreur de validation"
+    elif [[ -d "$repertoire_travail" ]]; then
+      echo "Répertoire déjà existant."; statut="Aucune modification"
+    elif [[ -e "$repertoire_travail" ]]; then
+      statut="Erreur de validation"
+    elif mkdir -p -- "$repertoire_base" &amp;&amp; mkdir -- "$repertoire_travail" &amp;&amp; chmod "$permissions" -- "$repertoire_travail" &amp;&amp; chown -- "$utilisateur:$groupe" "$repertoire_travail"; then
+      statut="Succès"
+    else statut="Échec"; fi ;;
+  3)
+    operation="Vérification du compte"
+    if id "$utilisateur" &gt;/dev/null 2&gt;&amp;1 &amp;&amp; getent group "$groupe" &gt;/dev/null; then
+      id "$utilisateur"
+      if id -nG "$utilisateur" | tr ' ' '\n' | grep -Fxq -- "$groupe"; then
+        echo "Appartenance confirmée."; statut="Succès"
+      else echo "Le compte ne fait pas partie du groupe."; statut="Erreur de validation"; fi
+    elif id "$utilisateur" &gt;/dev/null 2&gt;&amp;1; then
+      echo "Groupe absent."; statut="Erreur de validation"
+    elif getent group "$groupe" &gt;/dev/null; then
+      echo "Compte absent."; statut="Erreur de validation"
+    else echo "Compte et groupe absents."; statut="Erreur de validation"; fi ;;
+  4)
+    operation="Vérification d'une ressource"
+    read -r -p "Chemin : " chemin
+    if [[ -z "$chemin" ]]; then
+      echo "Chemin vide."; statut="Erreur de validation"
+    elif [[ ! -e "$chemin" ]]; then
+      echo "Ressource introuvable."; statut="Erreur de validation"
+    else
+      if [[ -f "$chemin" ]]; then echo "Fichier détecté"
+      elif [[ -d "$chemin" ]]; then echo "Répertoire détecté"
+      else echo "Autre type de ressource"; fi
+      if [[ -r "$chemin" ]]; then echo "Lecture autorisée"
+      else echo "Lecture non autorisée"; fi
+      statut="Succès"
+    fi ;;
+  5)
+    operation="Modification des permissions"
+    if [[ ! -d "$repertoire_travail" || -L "$repertoire_travail" || -L "$repertoire_base" ]]; then
+      statut="Erreur de validation"
+    else
+      read -r -p "Nouvelles permissions : " nouvelles
+      if [[ "$nouvelles" == 700 || "$nouvelles" == 750 || "$nouvelles" == 770 ]]; then
+        if chmod "$nouvelles" -- "$repertoire_travail"; then
+          permissions="$nouvelles"; ls -ld -- "$repertoire_travail"; statut="Succès"
+        else statut="Échec"; fi
+      else statut="Erreur de validation"; fi
+    fi ;;
+  0) operation="Quitter"; statut="Annulé" ;;
+  *) operation="Choix invalide"; statut="Erreur de validation" ;;
+esac
+echo '=== RAPPORT D’ADMINISTRATION ==='
+printf 'Entreprise : %s\nEmployé : %s\nUtilisateur : %s\nGroupe : %s\nService : %s\nRépertoire : %s\nPermissions demandées : %s\nOpération : %s\nStatut : %s\n' "$entreprise" "$nom_complet" "$utilisateur" "$groupe" "$service" "$repertoire_travail" "$permissions" "$operation" "$statut"
+if [[ "$statut" == "Échec" || "$statut" == "Erreur de validation" ]]; then exit 1; fi
+</code></pre></details></div></section>
 <section class="panel lesson section" id="s5"><h2 class="chapter-title"><span class="num">05</span>Structures répétitives</h2><h3>Qu’est-ce qu’une boucle ?</h3><p>Une boucle permet de répéter un ensemble de commandes. On choisit <code>for</code> pour parcourir une liste, <code>while</code> pour répéter tant qu’une condition est vraie et <code>until</code> pour répéter jusqu’à ce qu’une condition devienne vraie.</p><h3>La boucle for : syntaxe générale</h3><div class="code-head"><span>Parcours d’une liste</span><button class="copy" type="button">Copier</button></div><pre><code>for element in liste_de_valeurs; do
   # Commandes utilisant "$element"
 done</code></pre><div class="code-head"><span>Exemple : afficher trois services</span><button class="copy" type="button">Copier</button></div><pre><code>for service in web mail dns; do
